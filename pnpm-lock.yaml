@@ -265,6 +265,8 @@ importers:
 
   extensions/cloudflare-ai-gateway: {}
 
+  extensions/coach: {}
+
   extensions/copilot-proxy: {}
 
   extensions/deepgram: {}
@@ -398,6 +400,8 @@ importers:
       openclaw:
         specifier: workspace:*
         version: link:../..
+
+  extensions/litellm: {}
 
   extensions/llm-task:
     dependencies:

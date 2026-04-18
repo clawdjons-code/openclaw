@@ -54,6 +54,7 @@
   "browser-runtime",
   "browser-support",
   "boolean-param",
+  "coach",
   "command-auth",
   "device-bootstrap",
   "diagnostics-otel",

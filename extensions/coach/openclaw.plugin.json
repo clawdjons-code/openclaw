@@ -1,0 +1,67 @@
+{
+  "id": "coach",
+  "name": "Coach",
+  "description": "Persistent coach that watches other agent sessions and nudges them back on task.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": { "type": "boolean" },
+      "dryRun": { "type": "boolean" },
+      "targetSessionKeys": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "excludeSessionKeys": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "cooldownMs": { "type": "number" },
+      "maxPerHour": { "type": "number" },
+      "thresholds": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "loopWarn": { "type": "number" },
+          "loopCritical": { "type": "number" },
+          "shallowMinTools": { "type": "number" }
+        }
+      },
+      "nudgeTexts": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "act": { "type": "string" },
+          "research": { "type": "string" },
+          "escalate": { "type": "string" }
+        }
+      }
+    }
+  },
+  "uiHints": {
+    "enabled": {
+      "label": "Enable coach",
+      "help": "When on, the coach watches agent activity and injects nudges into drifting sessions."
+    },
+    "dryRun": {
+      "label": "Dry run",
+      "help": "Log decisions without injecting nudges. Useful for tuning thresholds."
+    },
+    "targetSessionKeys": {
+      "label": "Target sessions",
+      "help": "Session keys to watch. Leave empty to watch all."
+    },
+    "excludeSessionKeys": {
+      "label": "Excluded sessions",
+      "help": "Session keys the coach should never nudge (e.g. the coach's own key, control UI)."
+    },
+    "cooldownMs": {
+      "label": "Cooldown (ms)",
+      "help": "Minimum time between nudges to the same session."
+    },
+    "maxPerHour": {
+      "label": "Max nudges per hour",
+      "help": "Hard cap on nudges delivered to a single session within a rolling hour."
+    }
+  }
+}
